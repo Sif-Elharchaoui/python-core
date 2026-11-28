@@ -1,4 +1,3 @@
-
 """Split a bill with tip so that the shares add up exactly to the total."""
 
 from decimal import ROUND_HALF_UP, Decimal
@@ -39,13 +38,13 @@ def format_row(label: str, amount: Decimal) -> str:
 
 def run_checks() -> None:
     """Verify the bill calculations and receipt formatting."""
-    assert calculate_tip(Decimal("100"), Decimal("15")) == Decimal("15.00")
-    assert calculate_tip(Decimal("33.33"), Decimal("10")) == Decimal("3.33")
+    assert calculate_tip(Decimal(100), Decimal(15)) == Decimal("15.00")
+    assert calculate_tip(Decimal("33.33"), Decimal(10)) == Decimal("3.33")
     assert to_cents(Decimal("115.00")) == 11500
     assert base_share_cents(11500, 3) == 3833
     assert extra_cent_count(11500, 3) == 1
     assert extra_cent_count(10000, 4) == 0
-    assert format_row("Total:", Decimal("115")) == "Total:          115.00"
+    assert format_row("Total:", Decimal(115)) == "Total:          115.00"
 
     print("All checks passed!")
 
