@@ -1,4 +1,4 @@
-# python-foundations
+# python-core
 
 Ten days of deliberate practice to write Python like a professional engineer:
 language fundamentals, tested data structures written from scratch, and a real
@@ -20,8 +20,8 @@ async tool that collects job postings.
 Requires Python 3.14.
 
 ```bash
-git clone git@github.com:<your-username>/python-foundations.git
-cd python-foundations
+git clone git@github.com:Sif-Elharchaoui/python-core.git
+cd python-core
 python3 -m venv .venv
 source .venv/bin/activate
 pip install pytest ruff mypy httpx
@@ -29,8 +29,15 @@ pip install pytest ruff mypy httpx
 
 ## Run
 
+Each script runs its own self-checks first, then the program:
+
 ```bash
-python learn/m01_basics/temperature.py
+python learn/m01_basics/temperature.py   # Celsius ↔ Fahrenheit converter
+python learn/m01_basics/split_bill.py    # split a bill with tip, exact to the cent
+python learn/m01_basics/names.py         # names vs objects, proven with asserts
+python learn/m02_flow/fizzbuzz.py        # FizzBuzz with early returns
+python learn/m02_flow/primes.py          # primes up to 50, O(√n) trial division
+python learn/m02_flow/grades.py          # score → letter grade → grade points
 ```
 
 ## Quality checks
@@ -45,8 +52,8 @@ ruff format . && ruff check . && mypy .
 
 | Module | Topic | Status |
 |---|---|---|
-| m01 | Values, types, names vs objects | In progress |
-| m02 | Control flow | Planned |
+| m01 | Values, types, names vs objects | Done |
+| m02 | Control flow | Done |
 | m03 | Functions | Planned |
 | m04–m05 | Data structures, text | Planned |
 | m06–m07 | Errors, packages | Planned |
