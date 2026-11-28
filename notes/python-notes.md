@@ -196,3 +196,113 @@ b = [9]                           # rebinding: b points to a NEW list, a unchang
 
 - Passing a list to a function does not copy it: the parameter is another label on the same list.
 - Two styles: **mutate** (`-> None`, changes input) or **return new** (`-> list[...]`, input untouched). Make mutation obvious.
+
+---
+
+## Day 2 — m02 control flow (Sat Nov 28)
+
+### 1. `if` / `elif` order
+
+- Only the **first True branch** runs; Python never looks at the rest.
+- Put the **most specific** condition first: FizzBuzz must check "divisible by both" before "divisible by 3", otherwise 15 returns `"Fizz"`.
+- Compute a fact once and name it: `divisible_by_fizz = number % FIZZ_DIVISOR == 0` (a `bool`).
+
+### 2. Early return
+
+```python
+def fizzbuzz_word(number: int) -> str:
+    if divisible_by_fizz and divisible_by_buzz:
+        return "FizzBuzz"
+    if divisible_by_fizz:
+        return "Fizz"
+    return str(number)
+```
+
+- `return` exits the function immediately, even from inside a loop → no `elif`/`else` needed after it.
+- Flatter code, easier to read.
+
+### 3. `for` and `range`
+
+```python
+for number in range(1, 6):     # 1, 2, 3, 4, 5 — the end is EXCLUDED
+range(5)                       # 0, 1, 2, 3, 4
+range(0, 10, 2)                # 0, 2, 4, 6, 8   (third number = step)
+range(10, 0, -3)               # 10, 7, 4, 1
+range(1, LIMIT + 1)            # 1 … LIMIT inclusive
+```
+
+- Name the loop variable by meaning (`number`), not `i`.
+
+### 4. `while`
+
+```python
+divisor = 2
+while divisor * divisor <= number:
+    if number % divisor == 0:
+        return False
+    divisor += 1
+```
+
+- Repeats **while** the condition is True. Something inside must change so it eventually becomes False, otherwise: infinite loop (stop with `Ctrl+C`).
+- `for` when you know the sequence; `while` when you only know the stop condition.
+
+### 5. `for … else`
+
+```python
+for divisor in range(2, n):
+    if n % divisor == 0:
+        break
+else:
+    print("no divisor found")   # runs only if the loop ended WITHOUT break
+```
+
+- Read `else` as "no break". Inside a function, prefer an early `return` — clearer.
+
+### 6. `match`
+
+```python
+match letter:
+    case "A":
+        return 4.0
+    case "B":
+        return 3.0
+    case _:                     # wildcard, like else
+        raise ValueError(f"Unknown letter grade: {letter!r}")
+```
+
+- `match` for one value against **exact** options; `if/elif` for **ranges** (`score >= 90`).
+
+### 7. Validation and errors
+
+```python
+if not MIN_SCORE <= score <= MAX_SCORE:          # chained comparison
+    raise ValueError(f"Score must be between {MIN_SCORE} and {MAX_SCORE}, got {score}")
+```
+
+- Validate early, with a clear message, instead of failing later somewhere confusing.
+- Trap: `Decimal("abc")` raises `decimal.InvalidOperation`, not `ValueError`.
+
+### 8. Lists (first contact)
+
+```python
+primes: list[int] = []
+primes.append(7)                # add to the end
+```
+
+### 9. Testing habits
+
+- Test **boundaries**: if 90 is an A, test 90 **and** 89.
+- `is True` / `is False` are valid in asserts: `True`, `False` and `None` are singletons.
+
+### 10. Big-O
+
+- `is_prime(n)` with `divisor * divisor <= n` is **O(√n)**: if n = a × b, one factor is at most √n.
+- Testing every divisor from 2 to n−1 would be O(n).
+
+### 11. Git workflow
+
+- Commit right after finishing a file, not at the end of the day.
+- Run the routine on the **whole folder** (`learn/`): it caught an unfixed ruff error in a file I thought was done.
+- A mistake already pushed is fixed with a **new commit**, never `--force` on shared history.
+- `&&` stops the chain at the first failure → a failing `ruff check` means mypy never ran.
+- SSH on port 22 blocked? Use port 443 (`~/.ssh/config`: `HostName ssh.github.com`, `Port 443`).
